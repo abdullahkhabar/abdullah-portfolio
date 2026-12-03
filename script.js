@@ -1,0 +1,492 @@
+/**
+ * Abdullah Khabar — Personal Portfolio
+ * Vanilla JS: Theme Toggle (Light/Dark), Language Switcher (AR/EN), Navigation & Clipboard
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  'use strict';
+
+  const htmlEl = document.documentElement;
+  const navbar = document.getElementById('navbar');
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  const mobileCloseBtn = document.getElementById('mobileCloseBtn');
+  const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = document.querySelectorAll('section[id]');
+  const backToTopBtn = document.getElementById('backToTopBtn');
+  const copyPhoneBtn = document.getElementById('copyPhoneBtn');
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
+  const toast = document.getElementById('toastNotification');
+  const toastMessage = document.getElementById('toastMessage');
+  const profileHeroImg = document.getElementById('profileHeroImg');
+  const profileFallback = document.getElementById('profileFallback');
+
+  const themeToggle = document.getElementById('themeToggle');
+  const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+  const langToggle = document.getElementById('langToggle');
+  const mobileLangToggle = document.getElementById('mobileLangToggle');
+  const langText = document.getElementById('langText');
+  const mobileLangText = document.getElementById('mobileLangText');
+  const pageTitle = document.getElementById('pageTitle');
+  const pageDescription = document.getElementById('pageDescription');
+
+  const translations = {
+    ar: {
+      pageTitle: "عبدالله خبر | مطوّر واجهات أمامية ومحلل بيانات",
+      pageDesc: "الموقع الشخصي لعبدالله خبر — تطوير واجهات الويب وتحليل البيانات.",
+      logoName: "عبدالله خبر",
+      navHome: "الرئيسية",
+      navAbout: "عني",
+      navSkills: "المهارات",
+      navProjects: "الأعمال",
+      navContact: "التواصل",
+      headerContactBtn: "تواصل معي",
+      heroKicker: "تطوير واجهات الويب  ·  تحليل البيانات",
+      heroNameAr: "عبدالله خبر",
+      heroIntro: "مطوّر واجهات أمامية ومحلل بيانات. أبني مواقع وتطبيقات ويب سريعة ومتجاوبة، وأحوّل البيانات إلى تقارير ولوحات متابعة واضحة تساعد على اتخاذ القرار.",
+      heroProjectsBtn: "استعراض الأعمال",
+      heroContactBtn: "تواصل معي",
+      heroMetaFocusLabel: "التخصص",
+      heroMetaFocusVal: "Frontend & Data Analysis",
+      heroMetaAvailLabel: "الحالة",
+      heroStatus: "متاح للمشاريع والتعاون",
+      captionName: "عبدالله خبر",
+      aboutTitle: "نبذة عني",
+      aboutSubtitle: "الجمع بين وضوح واجهة المستخدم ودقة قراءة البيانات.",
+      aboutDesc1: "أنا عبدالله خبر، أهتم بتطوير واجهات الويب وتحليل البيانات. في عملي على الويب أركز على بناء صفحات نظيفة، سريعة الاستجابة، ومريحة في الاستخدام سواء باللغة العربية أو الإنجليزية.",
+      aboutDesc2: "وفي مجال البيانات أتعامل مع البيانات الخام لتحويلها إلى أرقام مفهومة ورسوم بيانية تخدم أصحاب المشاريع والمتاجر الإلكترونية، بحيث يظهر المنتج النهائي بشكل عملي وبسيط بعيداً عن التعقيد.",
+      interest1Title: "تطوير الواجهات الأمامية",
+      interest1Desc: "بناء واجهات متوافقة مع مختلف الشاشات مع عناية بتفاصيل الخطوط والألوان وتجربة الاستخدام.",
+      interest2Title: "تحليل البيانات والتقارير",
+      interest2Desc: "تنظيف البيانات واستخراج المؤشرات وبناء لوحات متابعة تفاعلية تساعد على فهم الأداء.",
+      interest3Title: "العمل على مشاريع واقعية",
+      interest3Desc: "تنفيذ مواقع خدمية ومتاجر وأدوات ويب جاهزة للاستخدام المباشر وخدمة العملاء.",
+      skillsTitle: "المهارات والأدوات",
+      skillsSubtitle: "التقنيات التي أستخدمها في بناء الواجهات وإعداد تحليلات البيانات.",
+      frontendTitle: "تطوير الواجهات (Frontend)",
+      frontendDesc: "تصميم وتكويد واجهات ويب متجاوبة وسريعة",
+      dataTitle: "تحليل البيانات (Data Analysis)",
+      dataDesc: "تنظيف البيانات وبناء تقارير ومؤشرات أداء",
+      cap1Title: "مواقع ومتاجر متجاوبة",
+      cap1Desc: "واجهات متوازنة تعمل بسلاسة على الكمبيوتر والهاتف.",
+      cap2Title: "لوحات متابعة وتقارير",
+      cap2Desc: "عرض واضح للمبيعات والأرباح مع دعم استيراد وتصدير CSV.",
+      cap3Title: "تجربة عربية دقيقة",
+      cap3Desc: "بنية كاملة تدعم RTL و LTR وخطوط مريحة للقراءة.",
+      projectsTitle: "الأعمال والمشاريع",
+      projectsSubtitle: "مجموعة من المواقع والتطبيقات المنشورة التي قمت بتطويرها.",
+      project1Tag1: "تطوير ويب",
+      project1Tag2: "مطعم",
+      project1Tag3: "واجهة عربية",
+      project1Name: "الطيب للفول والفلافل",
+      project1Desc: "موقع لمطعم الطيب للفول والفلافل يعرض قائمة الأصناف والعروض وتفاصيل التواصل بتصميم عربي بسيط وسريع التصفح على الجوال.",
+      project2Tag1: "متجر إلكتروني",
+      project2Tag2: "صحة",
+      project2Tag3: "Frontend",
+      project2Name: "Pharmacy Health",
+      project2Desc: "واجهة متجر إلكتروني لبيع المنتجات الصيدلانية والصحية، تضم تصنيفاً واضحاً للأقسام وسلة مشتريات ومسار دفع منظماً.",
+      project3Tag1: "تحليل بيانات",
+      project3Tag2: "لوحة تحكم",
+      project3Tag3: "BI",
+      project3Name: "لوحة تحليل مبيعات التجارة الإلكترونية",
+      project3Desc: "لوحة تقارير تفاعلية لمتابعة المبيعات والإيرادات وهوامش الربح ومؤشرات الأداء وسلوك العملاء، مع رسوم بيانية ودعم استيراد وتصدير CSV.",
+      project4Tag1: "تطبيق ويب",
+      project4Tag2: "تصميم بطاقات",
+      project4Tag3: "أداة تفاعلية",
+      project4Name: "مولّد الدعوات العربية",
+      project4Desc: "أداة ويب لتصميم بطاقات الدعوات للمناسبات العربية مثل الزفاف والتخرج والأعياد، مع قوالب ومقاسات جاهزة ودعم التاريخ الهجري وتحميل فوري للبطاقة.",
+      projectVisitBtn: "معاينة الموقع",
+      projectLive: "منشور",
+      contactTitle: "التواصل والحسابات",
+      contactSubtitle: "للاستفسار عن مشروع أو تعاون مهني، يمكنك التواصل عبر الهاتف أو البريد أو الحسابات المجمعة أدناه.",
+      contactPhoneLabel: "الهاتف المباشر",
+      callNowBtn: "اتصال",
+      copyPhoneBtn: "نسخ الرقم",
+      emailLabel: "البريد الإلكتروني",
+      emailBtn: "إرسال بريد",
+      copyEmailBtn: "نسخ البريد",
+      copiedText: "تم النسخ",
+      channelsTitle: "وسائل التواصل والحسابات",
+      toastPhoneCopied: "تم نسخ رقم الهاتف",
+      toastEmailCopied: "تم نسخ البريد الإلكتروني",
+      toastCopyFail: "تعذر النسخ تلقائياً، يرجى النسخ يدوياً",
+      footerNote: "© 2026 عبدالله خبر · جميع الحقوق محفوظة",
+      langSwitchLabel: "Switch to English",
+      themeSwitchToLight: "التبديل إلى الوضع الفاتح",
+      themeSwitchToDark: "التبديل إلى الوضع الداكن"
+    },
+    en: {
+      pageTitle: "Abdullah Khabar | Frontend Developer & Data Analyst",
+      pageDesc: "Personal portfolio of Abdullah Khabar — Frontend web development and data analysis.",
+      logoName: "Abdullah Khabar",
+      navHome: "Home",
+      navAbout: "About",
+      navSkills: "Skills",
+      navProjects: "Projects",
+      navContact: "Contact",
+      headerContactBtn: "Contact",
+      heroKicker: "Frontend Development  ·  Data Analysis",
+      heroNameAr: "Abdullah Khabar",
+      heroIntro: "Frontend developer and data analyst. I build responsive, fast web interfaces and turn raw datasets into clear reporting dashboards that support real decisions.",
+      heroProjectsBtn: "View Projects",
+      heroContactBtn: "Get in Touch",
+      heroMetaFocusLabel: "Focus",
+      heroMetaFocusVal: "Frontend & Data Analysis",
+      heroMetaAvailLabel: "Availability",
+      heroStatus: "Open to projects & collaboration",
+      captionName: "Abdullah Khabar",
+      aboutTitle: "About",
+      aboutSubtitle: "Bridging clean interface execution with structured data analysis.",
+      aboutDesc1: "I am Abdullah Khabar, focused on frontend web development and data analysis. On the web side, I care about building clear, fast, and responsive interfaces with solid Arabic and English typography.",
+      aboutDesc2: "On the data side, I work on cleaning datasets and shaping metrics into practical charts and dashboards for e-commerce and business workflows—keeping the final output straightforward and easy to read.",
+      interest1Title: "Frontend Engineering",
+      interest1Desc: "Building layouts that adapt cleanly across devices with attention to typography, contrast, and usability.",
+      interest2Title: "Data Analysis & Reporting",
+      interest2Desc: "Structuring raw data into clear KPIs and interactive dashboards to track performance.",
+      interest3Title: "Practical Web Products",
+      interest3Desc: "Shipping real-world websites, storefronts, and focused browser utilities ready for everyday users.",
+      skillsTitle: "Skills & Stack",
+      skillsSubtitle: "The tools and technologies I use across frontend builds and data workflows.",
+      frontendTitle: "Frontend Development",
+      frontendDesc: "Designing and coding responsive, fast web interfaces",
+      dataTitle: "Data Analysis",
+      dataDesc: "Cleaning datasets and building performance dashboards",
+      cap1Title: "Responsive Sites & Stores",
+      cap1Desc: "Balanced layouts built for both desktop and mobile screens.",
+      cap2Title: "Analytics Dashboards",
+      cap2Desc: "Clear revenue and margin reporting with CSV import and export.",
+      cap3Title: "Bilingual RTL / LTR",
+      cap3Desc: "Full directional support with crisp Arabic and Latin type.",
+      projectsTitle: "Selected Work",
+      projectsSubtitle: "Live websites and web tools I have built and deployed.",
+      project1Tag1: "Web",
+      project1Tag2: "Restaurant",
+      project1Tag3: "Arabic UI",
+      project1Name: "Al-Tayeb Foul & Falafel",
+      project1Desc: "A restaurant website for Al-Tayeb presenting the daily menu, offers, and contact details in a fast, mobile-friendly Arabic layout.",
+      project2Tag1: "E-Commerce",
+      project2Tag2: "Healthcare",
+      project2Tag3: "Frontend",
+      project2Name: "Pharmacy Health",
+      project2Desc: "An online pharmacy storefront organized around clear category navigation, product search, cart state, and checkout flow.",
+      project3Tag1: "Data Analysis",
+      project3Tag2: "Dashboard",
+      project3Tag3: "BI",
+      project3Name: "E-Commerce Analytics Dashboard",
+      project3Desc: "An interactive reporting dashboard tracking sales, revenue, profit margins, KPIs, and customer behavior with dynamic charts and CSV import/export.",
+      project4Tag1: "Web App",
+      project4Tag2: "Card Builder",
+      project4Tag3: "Interactive",
+      project4Name: "Arabic Invitation Generator",
+      project4Desc: "A browser-based tool for creating Arabic event invitations with preset templates, custom sizes, Hijri date support, and direct image export.",
+      projectVisitBtn: "Visit Live Site",
+      projectLive: "Live",
+      contactTitle: "Contact & Socials",
+      contactSubtitle: "For project inquiries or collaboration, reach out directly by phone, email, or any of the accounts below.",
+      contactPhoneLabel: "Direct Phone",
+      callNowBtn: "Call",
+      copyPhoneBtn: "Copy Number",
+      emailLabel: "Email Address",
+      emailBtn: "Send Email",
+      copyEmailBtn: "Copy Email",
+      copiedText: "Copied",
+      channelsTitle: "Social Profiles",
+      toastPhoneCopied: "Phone number copied",
+      toastEmailCopied: "Email address copied",
+      toastCopyFail: "Could not copy automatically, please copy manually",
+      footerNote: "© 2026 Abdullah Khabar · All Rights Reserved",
+      langSwitchLabel: "التبديل إلى العربية",
+      themeSwitchToLight: "Switch to Light Mode",
+      themeSwitchToDark: "Switch to Dark Mode"
+    }
+  };
+
+  const LANG_STORAGE_KEY = 'abdullah_portfolio_lang_v2';
+  const THEME_STORAGE_KEY = 'abdullah_portfolio_theme_v2';
+
+  let currentLang = localStorage.getItem(LANG_STORAGE_KEY) || 'en';
+  let currentTheme = localStorage.getItem(THEME_STORAGE_KEY) || 'dark';
+
+  function updateThemeAriaLabels() {
+    const isDark = currentTheme === 'dark';
+    const ariaText = isDark
+      ? translations[currentLang].themeSwitchToLight
+      : translations[currentLang].themeSwitchToDark;
+
+    if (themeToggle) themeToggle.setAttribute('aria-label', ariaText);
+    if (mobileThemeToggle) mobileThemeToggle.setAttribute('aria-label', ariaText);
+  }
+
+  function applyLanguage(lang, persist = false) {
+    if (!translations[lang]) lang = 'en';
+    currentLang = lang;
+    if (persist) {
+      localStorage.setItem(LANG_STORAGE_KEY, lang);
+    }
+
+    htmlEl.lang = lang;
+    htmlEl.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+    if (pageTitle && translations[lang].pageTitle) {
+      pageTitle.textContent = translations[lang].pageTitle;
+      document.title = translations[lang].pageTitle;
+    }
+    if (pageDescription && translations[lang].pageDesc) {
+      pageDescription.setAttribute('content', translations[lang].pageDesc);
+    }
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (translations[lang][key] !== undefined) {
+        el.textContent = translations[lang][key];
+      }
+    });
+
+    const nextLangText = lang === 'ar' ? 'EN' : 'عربي';
+    if (langText) langText.textContent = nextLangText;
+    if (mobileLangText) mobileLangText.textContent = nextLangText;
+
+    const langAria = translations[lang].langSwitchLabel;
+    if (langToggle) langToggle.setAttribute('aria-label', langAria);
+    if (mobileLangToggle) mobileLangToggle.setAttribute('aria-label', langAria);
+
+    updateThemeAriaLabels();
+  }
+
+  function toggleLanguage() {
+    applyLanguage(currentLang === 'ar' ? 'en' : 'ar', true);
+  }
+
+  if (langToggle) langToggle.addEventListener('click', toggleLanguage);
+  if (mobileLangToggle) mobileLangToggle.addEventListener('click', toggleLanguage);
+
+  function applyTheme(theme, persist = false) {
+    if (theme !== 'dark' && theme !== 'light') theme = 'dark';
+    currentTheme = theme;
+    if (persist) {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    }
+    htmlEl.setAttribute('data-theme', theme);
+
+    const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+    if (metaThemeColor) {
+      metaThemeColor.setAttribute('content', theme === 'dark' ? '#0E1013' : '#F7F7F5');
+    }
+
+    const isDark = theme === 'dark';
+    document.querySelectorAll('.theme-icon-sun').forEach(icon => {
+      icon.style.display = isDark ? 'block' : 'none';
+    });
+    document.querySelectorAll('.theme-icon-moon').forEach(icon => {
+      icon.style.display = isDark ? 'none' : 'block';
+    });
+
+    updateThemeAriaLabels();
+  }
+
+  function toggleTheme() {
+    applyTheme(currentTheme === 'dark' ? 'light' : 'dark', true);
+  }
+
+  if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
+  if (mobileThemeToggle) mobileThemeToggle.addEventListener('click', toggleTheme);
+
+  applyLanguage(currentLang);
+  applyTheme(currentTheme);
+
+  /* Profile Image Fallback */
+  if (profileHeroImg && profileFallback) {
+    const showFallback = () => {
+      profileHeroImg.style.display = 'none';
+      profileFallback.style.display = 'flex';
+      profileFallback.removeAttribute('aria-hidden');
+    };
+
+    profileHeroImg.addEventListener('error', showFallback);
+    if (profileHeroImg.complete && profileHeroImg.naturalWidth === 0) {
+      showFallback();
+    }
+  }
+
+  /* Mobile Drawer */
+  function openMobileMenu() {
+    if (!mobileDrawer || !menuToggle) return;
+    mobileDrawer.classList.add('open');
+    mobileDrawer.setAttribute('aria-hidden', 'false');
+    menuToggle.classList.add('active');
+    menuToggle.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMobileMenu() {
+    if (!mobileDrawer || !menuToggle) return;
+    mobileDrawer.classList.remove('open');
+    mobileDrawer.setAttribute('aria-hidden', 'true');
+    menuToggle.classList.remove('active');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  if (menuToggle) {
+    menuToggle.addEventListener('click', () => {
+      if (mobileDrawer && mobileDrawer.classList.contains('open')) {
+        closeMobileMenu();
+      } else {
+        openMobileMenu();
+      }
+    });
+  }
+
+  if (mobileCloseBtn) mobileCloseBtn.addEventListener('click', closeMobileMenu);
+  mobileNavLinks.forEach(link => link.addEventListener('click', closeMobileMenu));
+
+  if (mobileDrawer) {
+    mobileDrawer.addEventListener('click', (e) => {
+      if (e.target === mobileDrawer) closeMobileMenu();
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileDrawer && mobileDrawer.classList.contains('open')) {
+      closeMobileMenu();
+    }
+  });
+
+  /* Sticky Header & Back to Top */
+  function handleScroll() {
+    const scrollY = window.scrollY || window.pageYOffset;
+
+    if (navbar) {
+      navbar.classList.toggle('scrolled', scrollY > 24);
+    }
+
+    if (backToTopBtn) {
+      backToTopBtn.classList.toggle('visible', scrollY > 360);
+    }
+  }
+
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  handleScroll();
+
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  /* Scrollspy */
+  function updateActiveNavLink() {
+    const scrollPosition = (window.scrollY || window.pageYOffset) + 140;
+
+    sections.forEach(section => {
+      const top = section.offsetTop;
+      const height = section.offsetHeight;
+      const id = section.getAttribute('id');
+
+      if (scrollPosition >= top && scrollPosition < top + height) {
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+        });
+        mobileNavLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+        });
+      }
+    });
+  }
+
+  window.addEventListener('scroll', updateActiveNavLink, { passive: true });
+
+  /* Smooth Anchor Scrolling */
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const targetId = this.getAttribute('href');
+      if (!targetId || targetId === '#') return;
+
+      const targetElement = document.querySelector(targetId);
+      if (targetElement) {
+        e.preventDefault();
+        const headerOffset = 72;
+        const offsetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+        window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+      }
+    });
+  });
+
+  /* Subtle Reveal */
+  const revealElements = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -40px 0px', threshold: 0.08 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+  } else {
+    revealElements.forEach(el => el.classList.add('is-revealed'));
+  }
+
+  /* Clipboard Helpers */
+  let toastTimer = null;
+
+  function showToast(message) {
+    if (!toast) return;
+    if (toastMessage) toastMessage.textContent = message;
+
+    toast.classList.add('show');
+    toast.setAttribute('aria-hidden', 'false');
+
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('show');
+      toast.setAttribute('aria-hidden', 'true');
+    }, 2800);
+  }
+
+  async function copyToClipboard(value, btnEl, textSelector, origKey, toastKey) {
+    const originalText = translations[currentLang][origKey];
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(value);
+      } else {
+        const textArea = document.createElement('textarea');
+        textArea.value = value;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-999999px';
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        textArea.remove();
+      }
+
+      const span = btnEl ? btnEl.querySelector(textSelector) : null;
+      if (span) {
+        span.textContent = translations[currentLang].copiedText;
+        setTimeout(() => {
+          span.textContent = translations[currentLang][origKey];
+        }, 1800);
+      }
+      showToast(translations[currentLang][toastKey]);
+    } catch {
+      showToast(translations[currentLang].toastCopyFail);
+    }
+  }
+
+  if (copyPhoneBtn) {
+    copyPhoneBtn.addEventListener('click', () => {
+      const phone = copyPhoneBtn.getAttribute('data-phone') || '+201122157259';
+      copyToClipboard(phone, copyPhoneBtn, '.copy-text', 'copyPhoneBtn', 'toastPhoneCopied');
+    });
+  }
+
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', () => {
+      const email = copyEmailBtn.getAttribute('data-email') || 'khbrbdallh72@gmail.com';
+      copyToClipboard(email, copyEmailBtn, '.copy-email-text', 'copyEmailBtn', 'toastEmailCopied');
+    });
+  }
+});
