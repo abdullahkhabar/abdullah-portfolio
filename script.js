@@ -202,11 +202,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  const LANG_STORAGE_KEY = 'abdullah_portfolio_lang_v2';
-  const THEME_STORAGE_KEY = 'abdullah_portfolio_theme_v2';
-
-  let currentLang = localStorage.getItem(LANG_STORAGE_KEY) || 'en';
-  let currentTheme = localStorage.getItem(THEME_STORAGE_KEY) || 'dark';
+  let currentLang = localStorage.getItem('abdullah_portfolio_lang') || 'ar';
+  let currentTheme = localStorage.getItem('abdullah_portfolio_theme') || 'light';
 
   function updateThemeAriaLabels() {
     const isDark = currentTheme === 'dark';
@@ -218,12 +215,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (mobileThemeToggle) mobileThemeToggle.setAttribute('aria-label', ariaText);
   }
 
-  function applyLanguage(lang, persist = false) {
-    if (!translations[lang]) lang = 'en';
+  function applyLanguage(lang) {
+    if (!translations[lang]) lang = 'ar';
     currentLang = lang;
-    if (persist) {
-      localStorage.setItem(LANG_STORAGE_KEY, lang);
-    }
+    localStorage.setItem('abdullah_portfolio_lang', lang);
 
     htmlEl.lang = lang;
     htmlEl.dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -255,18 +250,16 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function toggleLanguage() {
-    applyLanguage(currentLang === 'ar' ? 'en' : 'ar', true);
+    applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
   }
 
   if (langToggle) langToggle.addEventListener('click', toggleLanguage);
   if (mobileLangToggle) mobileLangToggle.addEventListener('click', toggleLanguage);
 
-  function applyTheme(theme, persist = false) {
-    if (theme !== 'dark' && theme !== 'light') theme = 'dark';
+  function applyTheme(theme) {
+    if (theme !== 'dark' && theme !== 'light') theme = 'light';
     currentTheme = theme;
-    if (persist) {
-      localStorage.setItem(THEME_STORAGE_KEY, theme);
-    }
+    localStorage.setItem('abdullah_portfolio_theme', theme);
     htmlEl.setAttribute('data-theme', theme);
 
     const metaThemeColor = document.querySelector('meta[name="theme-color"]');
@@ -286,7 +279,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function toggleTheme() {
-    applyTheme(currentTheme === 'dark' ? 'light' : 'dark', true);
+    applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
   }
 
   if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
