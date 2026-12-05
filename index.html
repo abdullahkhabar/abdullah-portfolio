@@ -7,15 +7,24 @@
 
   <!-- SEO Meta Tags -->
   <title id="pageTitle">Abdullah Khabar | Frontend Developer & Data Analyst</title>
-  <meta name="description" id="pageDescription" content="Personal portfolio of Abdullah Khabar — Frontend web development and data analysis.">
+  <meta name="description" id="pageDescription" content="Portfolio of Abdullah Khabar — Frontend Developer & Data Analyst building fast, bilingual (RTL/LTR) web applications and interactive BI dashboards.">
   <meta name="author" content="Abdullah Khabar">
-  <meta name="keywords" content="Abdullah Khabar, عبدالله خبر, Frontend Developer, Data Analyst, مطور واجهات, تحليل بيانات">
+  <meta name="keywords" content="Abdullah Khabar, عبدالله خبر, Frontend Developer, Data Analyst, Web Developer, BI Dashboard, مطور واجهات, تحليل بيانات">
 
-  <!-- Open Graph / Social Sharing -->
-  <meta property="og:title" content="Abdullah Khabar | عبدالله خبر">
-  <meta property="og:description" content="Frontend web development and data analysis — Selected work and contact.">
+  <!-- Open Graph / Social Sharing (WhatsApp, LinkedIn) -->
+  <meta property="og:title" content="Abdullah Khabar | Frontend Developer & Data Analyst">
+  <meta property="og:description" content="Building fast, responsive bilingual web apps and interactive data analytics dashboards. Explore selected projects and get in touch.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="images/abdullah.jpg">
+  <meta property="og:image:alt" content="Abdullah Khabar — Frontend Developer & Data Analyst">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ar_EG">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Abdullah Khabar | Frontend Developer & Data Analyst">
+  <meta name="twitter:description" content="Building fast, responsive bilingual web apps and interactive data analytics dashboards.">
+  <meta name="twitter:image" content="images/abdullah.jpg">
 
   <!-- Theme Color -->
   <meta name="theme-color" content="#0E1013">
@@ -159,6 +168,12 @@
 
           <!-- Hero Text Column -->
           <div class="hero-content">
+            <div class="hero-code-bar hero-enter" style="--enter-delay: 0.02s" dir="ltr" aria-hidden="true">
+              <span class="code-prompt">~/portfolio</span>
+              <span class="code-cmd">$ whoami --focus="frontend,data"</span>
+              <span class="code-cursor"></span>
+            </div>
+
             <p class="hero-kicker hero-enter" style="--enter-delay: 0.05s">
               <span class="kicker-dot" aria-hidden="true"></span>
               <span data-i18n="heroKicker">تطوير واجهات الويب &nbsp;·&nbsp; تحليل البيانات</span>
@@ -247,6 +262,19 @@
               <p data-i18n="aboutDesc2">
                 وفي مجال البيانات أتعامل مع البيانات الخام لتحويلها إلى أرقام مفهومة ورسوم بيانية تخدم أصحاب المشاريع والمتاجر الإلكترونية، بحيث يظهر المنتج النهائي بشكل عملي وبسيط بعيداً عن التعقيد.
               </p>
+              <p data-i18n="aboutDesc3">
+                أهتم بكتابة كود منظم وقابل للتطوير مع مراعاة سرعة التحميل وتجربة المستخدم على الهواتف والشاشات المختلفة، وأحرص على اختبار الواجهات بدقة باللغتين العربية والإنجليزية.
+              </p>
+              <p data-i18n="aboutDesc4">
+                أسعى دائماً لدمج التفكير البرمجي مع قراءة البيانات لتقديم حلول رقمية حقيقية تساعد الأعمال على النمو، سواء عبر متجر إلكتروني متكامل أو لوحة تقارير تفاعلية.
+              </p>
+            </div>
+
+            <div class="about-actions reveal" data-reveal="up" style="--reveal-delay: 0.14s">
+              <a href="cv.pdf" download="Abdullah-Khabar-CV.pdf" class="btn btn-primary btn-sm btn-shimmer about-cv-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span data-i18n="aboutCvBtn">تحميل السيرة الذاتية (CV)</span>
+              </a>
             </div>
 
             <div class="pillars-list">
@@ -383,22 +411,80 @@
 
         <div class="projects-grid">
 
+          <!-- Project 0: Chi Students -->
+          <article class="project-card spotlight-card tilt-card reveal" data-reveal="up" style="--reveal-delay: 0.03s">
+            <div class="project-visual project-visual--indigo">
+              <img
+                src="images/chi students.png"
+                alt="لقطة شاشة لبوابة Chi Students للتسجيل الأكاديمي"
+                class="project-screenshot"
+                loading="lazy"
+                decoding="async"
+              >
+              <span class="project-domain" dir="ltr">chi-students.vercel.app</span>
+            </div>
+
+            <div class="project-card-body">
+              <div class="project-tags">
+                <span class="project-tag" data-i18n="project0Tag1">بوابة طلاب</span>
+                <span class="project-tag" data-i18n="project0Tag2">نظام إدارة</span>
+                <span class="project-tag" data-i18n="project0Tag3">ثنائي اللغة</span>
+              </div>
+
+              <h3 class="project-name" data-i18n="project0Name">Chi Students | التسجيل الأكاديمي</h3>
+              <p class="project-desc" data-i18n="project0Desc">
+                بوابة تسجيل أكاديمي متكاملة لإدارة الطلاب والمقررات والتسجيلات بصلاحيات منفصلة للإدارة والطلاب، مع دعم الوضع الليلي واللغتين العربية والإنجليزية.
+              </p>
+              <p class="project-problem" data-i18n="project0Problem">
+                المشكلة: صعوبة متابعة تسجيل المواد وبيانات الطلاب بشكل منظم وسريع. الحل: بوابة تفاعلية بقاعدة بيانات لحظية تسهل الإدارة والبحث والتسجيل.
+              </p>
+
+              <div class="project-tools" dir="ltr" aria-label="Tools used">
+                <span class="project-tool-tag">HTML5</span>
+                <span class="project-tool-tag">CSS3</span>
+                <span class="project-tool-tag">JavaScript</span>
+                <span class="project-tool-tag">Firebase</span>
+              </div>
+
+              <div class="project-card-footer">
+                <div class="project-actions">
+                  <a
+                    href="https://chi-students.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-link"
+                  >
+                    <span data-i18n="projectLiveDemoBtn">Live Demo</span>
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="link-arrow"><path d="M7 17L17 7"/><polyline points="7 7 17 7 17 17"/></svg>
+                  </a>
+                  <a
+                    href="https://github.com/Abdullah-Khabar/chi-students"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-github-link"
+                  >
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                    <span data-i18n="projectGithubBtn">GitHub</span>
+                  </a>
+                </div>
+                <span class="project-status">
+                  <span class="project-live-dot" aria-hidden="true"></span>
+                  <span data-i18n="projectLive">منشور</span>
+                </span>
+              </div>
+            </div>
+          </article>
+
           <!-- Project 1: Al-Tayeb -->
           <article class="project-card spotlight-card tilt-card reveal" data-reveal="up" style="--reveal-delay: 0.05s">
-            <div class="project-visual project-visual--warm" aria-hidden="true">
-              <div class="project-mockup">
-                <div class="mockup-bar"><span></span><span></span><span></span></div>
-                <div class="mockup-body mockup-menu">
-                  <div class="mockup-title-row">
-                    <div class="mockup-title-line"></div>
-                    <div class="mockup-badge-dot"></div>
-                  </div>
-                  <div class="mockup-grid-2">
-                    <div class="mockup-box mockup-box--shimmer"></div>
-                    <div class="mockup-box mockup-box--shimmer-delay"></div>
-                  </div>
-                </div>
-              </div>
+            <div class="project-visual project-visual--warm">
+              <img
+                src="images/مطعم الطيب.png"
+                alt="لقطة شاشة لموقع مطعم الطيب للفول والفلافل - Al-Tayeb Foul & Falafel"
+                class="project-screenshot"
+                loading="lazy"
+                decoding="async"
+              >
               <span class="project-domain" dir="ltr">al-tayeb-weld.vercel.app</span>
             </div>
 
@@ -413,17 +499,38 @@
               <p class="project-desc" data-i18n="project1Desc">
                 موقع لمطعم الطيب للفول والفلافل يعرض قائمة الأصناف والعروض وتفاصيل التواصل بتصميم عربي بسيط وسريع التصفح على الجوال.
               </p>
+              <p class="project-problem" data-i18n="project1Problem">
+                المشكلة: صعوبة تصفح منيو المطعم والأسعار على الموبايل عبر الصور التقليدية. الحل: قائمة رقمية تفاعلية وسريعة تدعم الطلب والتواصل المباشر.
+              </p>
+
+              <div class="project-tools" dir="ltr" aria-label="Tools used">
+                <span class="project-tool-tag">HTML5</span>
+                <span class="project-tool-tag">CSS3</span>
+                <span class="project-tool-tag">JavaScript</span>
+                <span class="project-tool-tag">Responsive RTL</span>
+              </div>
 
               <div class="project-card-footer">
-                <a
-                  href="https://al-tayeb-weld.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="project-link"
-                >
-                  <span data-i18n="projectVisitBtn">معاينة الموقع</span>
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="link-arrow"><path d="M7 17L17 7"/><polyline points="7 7 17 7 17 17"/></svg>
-                </a>
+                <div class="project-actions">
+                  <a
+                    href="https://al-tayeb-weld.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-link"
+                  >
+                    <span data-i18n="projectLiveDemoBtn">Live Demo</span>
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="link-arrow"><path d="M7 17L17 7"/><polyline points="7 7 17 7 17 17"/></svg>
+                  </a>
+                  <a
+                    href="https://github.com/Abdullah-Khabar/al-tayeb-restaurant"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-github-link"
+                  >
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                    <span data-i18n="projectGithubBtn">GitHub</span>
+                  </a>
+                </div>
                 <span class="project-status">
                   <span class="project-live-dot" aria-hidden="true"></span>
                   <span data-i18n="projectLive">منشور</span>
@@ -434,20 +541,14 @@
 
           <!-- Project 2: Pharmacy Health -->
           <article class="project-card spotlight-card tilt-card reveal" data-reveal="up" style="--reveal-delay: 0.12s">
-            <div class="project-visual project-visual--teal" aria-hidden="true">
-              <div class="project-mockup">
-                <div class="mockup-bar"><span></span><span></span><span></span></div>
-                <div class="mockup-body mockup-store">
-                  <div class="mockup-pill-row">
-                    <span></span><span></span><span></span>
-                  </div>
-                  <div class="mockup-grid-3">
-                    <div class="mockup-box mockup-card-float"></div>
-                    <div class="mockup-box mockup-card-float" style="--float-delay: 0.4s"></div>
-                    <div class="mockup-box mockup-card-float" style="--float-delay: 0.8s"></div>
-                  </div>
-                </div>
-              </div>
+            <div class="project-visual project-visual--teal">
+              <img
+                src="images/Pharmacy Health.png"
+                alt="لقطة شاشة لمتجر Pharmacy Health الإلكتروني"
+                class="project-screenshot"
+                loading="lazy"
+                decoding="async"
+              >
               <span class="project-domain" dir="ltr">pharmacy-health.vercel.app</span>
             </div>
 
@@ -462,17 +563,38 @@
               <p class="project-desc" data-i18n="project2Desc">
                 واجهة متجر إلكتروني لبيع المنتجات الصيدلانية والصحية، تضم تصنيفاً واضحاً للأقسام وسلة مشتريات ومسار دفع منظماً.
               </p>
+              <p class="project-problem" data-i18n="project2Problem">
+                المشكلة: تشتت المستخدمين عند البحث عن المستلزمات الطبية أونلاين. الحل: واجهة مصنّفة بوضوح مع بحث فوري وسلة مشتريات سهلة التعديل.
+              </p>
+
+              <div class="project-tools" dir="ltr" aria-label="Tools used">
+                <span class="project-tool-tag">HTML5</span>
+                <span class="project-tool-tag">CSS3</span>
+                <span class="project-tool-tag">JavaScript</span>
+                <span class="project-tool-tag">LocalStorage</span>
+              </div>
 
               <div class="project-card-footer">
-                <a
-                  href="https://pharmacy-health.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="project-link"
-                >
-                  <span data-i18n="projectVisitBtn">معاينة الموقع</span>
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="link-arrow"><path d="M7 17L17 7"/><polyline points="7 7 17 7 17 17"/></svg>
-                </a>
+                <div class="project-actions">
+                  <a
+                    href="https://pharmacy-health.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-link"
+                  >
+                    <span data-i18n="projectLiveDemoBtn">Live Demo</span>
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="link-arrow"><path d="M7 17L17 7"/><polyline points="7 7 17 7 17 17"/></svg>
+                  </a>
+                  <a
+                    href="https://github.com/Abdullah-Khabar/pharmacy-health"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-github-link"
+                  >
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                    <span data-i18n="projectGithubBtn">GitHub</span>
+                  </a>
+                </div>
                 <span class="project-status">
                   <span class="project-live-dot" aria-hidden="true"></span>
                   <span data-i18n="projectLive">منشور</span>
@@ -483,20 +605,14 @@
 
           <!-- Project 3: E-Commerce Analytics Dashboard -->
           <article class="project-card spotlight-card tilt-card reveal" data-reveal="up" style="--reveal-delay: 0.19s">
-            <div class="project-visual project-visual--indigo" aria-hidden="true">
-              <div class="project-mockup">
-                <div class="mockup-bar"><span></span><span></span><span></span></div>
-                <div class="mockup-body mockup-chart">
-                  <div class="mockup-bars">
-                    <i style="--bar-h: 45%; --bar-delay: 0s"></i>
-                    <i style="--bar-h: 75%; --bar-delay: 0.15s"></i>
-                    <i style="--bar-h: 55%; --bar-delay: 0.3s"></i>
-                    <i style="--bar-h: 92%; --bar-delay: 0.45s"></i>
-                    <i style="--bar-h: 68%; --bar-delay: 0.6s"></i>
-                    <i style="--bar-h: 84%; --bar-delay: 0.75s"></i>
-                  </div>
-                </div>
-              </div>
+            <div class="project-visual project-visual--indigo">
+              <img
+                src="images/E-Commerce BI.png"
+                alt="لقطة شاشة للوحة تحليل مبيعات التجارة الإلكترونية - E-Commerce BI Dashboard"
+                class="project-screenshot"
+                loading="lazy"
+                decoding="async"
+              >
               <span class="project-domain" dir="ltr">ecommerce-data-analysis.vercel.app</span>
             </div>
 
@@ -511,17 +627,38 @@
               <p class="project-desc" data-i18n="project3Desc">
                 لوحة تقارير تفاعلية لمتابعة المبيعات والإيرادات وهوامش الربح ومؤشرات الأداء وسلوك العملاء، مع رسوم بيانية ودعم استيراد وتصدير CSV.
               </p>
+              <p class="project-problem" data-i18n="project3Problem">
+                المشكلة: صعوبة قراءة جداول المبيعات الخام واستخراج صافي الربح بسرعة. الحل: لوحة BI تحوّل ملفات CSV تلقائياً إلى مؤشرات أداء ورسوم بيانية.
+              </p>
+
+              <div class="project-tools" dir="ltr" aria-label="Tools used">
+                <span class="project-tool-tag">JavaScript</span>
+                <span class="project-tool-tag">Chart.js</span>
+                <span class="project-tool-tag">CSV Parser</span>
+                <span class="project-tool-tag">BI Metrics</span>
+              </div>
 
               <div class="project-card-footer">
-                <a
-                  href="https://ecommerce-data-analysis.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="project-link"
-                >
-                  <span data-i18n="projectVisitBtn">معاينة الموقع</span>
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="link-arrow"><path d="M7 17L17 7"/><polyline points="7 7 17 7 17 17"/></svg>
-                </a>
+                <div class="project-actions">
+                  <a
+                    href="https://ecommerce-data-analysis.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-link"
+                  >
+                    <span data-i18n="projectLiveDemoBtn">Live Demo</span>
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="link-arrow"><path d="M7 17L17 7"/><polyline points="7 7 17 7 17 17"/></svg>
+                  </a>
+                  <a
+                    href="https://github.com/Abdullah-Khabar/ecommerce-bi-dashboard"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-github-link"
+                  >
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                    <span data-i18n="projectGithubBtn">GitHub</span>
+                  </a>
+                </div>
                 <span class="project-status">
                   <span class="project-live-dot" aria-hidden="true"></span>
                   <span data-i18n="projectLive">منشور</span>
@@ -532,17 +669,14 @@
 
           <!-- Project 4: Arabic Invitation Generator -->
           <article class="project-card spotlight-card tilt-card reveal" data-reveal="up" style="--reveal-delay: 0.26s">
-            <div class="project-visual project-visual--stone" aria-hidden="true">
-              <div class="project-mockup">
-                <div class="mockup-bar"><span></span><span></span><span></span></div>
-                <div class="mockup-body mockup-invite">
-                  <div class="mockup-invite-card">
-                    <div class="mockup-invite-line sm"></div>
-                    <div class="mockup-invite-line lg"></div>
-                    <div class="mockup-invite-line md"></div>
-                  </div>
-                </div>
-              </div>
+            <div class="project-visual project-visual--stone">
+              <img
+                src="images/مولد دعوات الزفاف.png"
+                alt="لقطة شاشة لأداة مولّد الدعوات العربية - Arabic Invitation Generator"
+                class="project-screenshot"
+                loading="lazy"
+                decoding="async"
+              >
               <span class="project-domain" dir="ltr">beige-field-peach.vercel.app</span>
             </div>
 
@@ -557,17 +691,38 @@
               <p class="project-desc" data-i18n="project4Desc">
                 أداة ويب لتصميم بطاقات الدعوات للمناسبات العربية مثل الزفاف والتخرج والأعياد، مع قوالب ومقاسات جاهزة ودعم التاريخ الهجري وتحميل فوري للبطاقة.
               </p>
+              <p class="project-problem" data-i18n="project4Problem">
+                المشكلة: الحاجة لبرامج تصميم معقدة لإنشاء بطاقة دعوة عربية متناسقة. الحل: محرر فوري في المتصفح يدعم الخطوط العربية والتاريخ الهجري والتصدير المباشر.
+              </p>
+
+              <div class="project-tools" dir="ltr" aria-label="Tools used">
+                <span class="project-tool-tag">HTML5 Canvas</span>
+                <span class="project-tool-tag">CSS3</span>
+                <span class="project-tool-tag">JavaScript</span>
+                <span class="project-tool-tag">Hijri Date</span>
+              </div>
 
               <div class="project-card-footer">
-                <a
-                  href="https://beige-field-peach.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="project-link"
-                >
-                  <span data-i18n="projectVisitBtn">معاينة الموقع</span>
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="link-arrow"><path d="M7 17L17 7"/><polyline points="7 7 17 7 17 17"/></svg>
-                </a>
+                <div class="project-actions">
+                  <a
+                    href="https://beige-field-peach.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-link"
+                  >
+                    <span data-i18n="projectLiveDemoBtn">Live Demo</span>
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="link-arrow"><path d="M7 17L17 7"/><polyline points="7 7 17 7 17 17"/></svg>
+                  </a>
+                  <a
+                    href="https://github.com/Abdullah-Khabar/arabic-invitation-generator"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-github-link"
+                  >
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                    <span data-i18n="projectGithubBtn">GitHub</span>
+                  </a>
+                </div>
                 <span class="project-status">
                   <span class="project-live-dot" aria-hidden="true"></span>
                   <span data-i18n="projectLive">منشور</span>
@@ -715,6 +870,7 @@
       <div class="footer-left">
         <span class="logo-mark logo-mark--sm" aria-hidden="true">AK</span>
         <span class="footer-copy" data-i18n="footerNote">&copy; 2026 عبدالله خبر · جميع الحقوق محفوظة</span>
+        <span class="footer-build-meta" dir="ltr" title="Keyboard shortcuts: Alt+L (Language), Alt+T (Theme)">v2.0 · Alt+L / Alt+T</span>
       </div>
 
       <div class="footer-social">

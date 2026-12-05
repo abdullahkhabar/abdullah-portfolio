@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const translations = {
     ar: {
       pageTitle: "عبدالله خبر | مطوّر واجهات أمامية ومحلل بيانات",
-      pageDesc: "الموقع الشخصي لعبدالله خبر — تطوير واجهات الويب وتحليل البيانات.",
+      pageDesc: "الموقع الشخصي لعبدالله خبر — مطور واجهات أمامية ومحلل بيانات متخصص في بناء مواقع ويب سريعة ثنائية اللغة (RTL/LTR) ولوحات تحليلات تفاعلية.",
       logoName: "عبدالله خبر",
       navHome: "الرئيسية",
       navAbout: "عني",
@@ -56,6 +56,9 @@ document.addEventListener('DOMContentLoaded', () => {
       aboutSubtitle: "الجمع بين وضوح واجهة المستخدم ودقة قراءة البيانات.",
       aboutDesc1: "أنا عبدالله خبر، أهتم بتطوير واجهات الويب وتحليل البيانات. في عملي على الويب أركز على بناء صفحات نظيفة، سريعة الاستجابة، ومريحة في الاستخدام سواء باللغة العربية أو الإنجليزية.",
       aboutDesc2: "وفي مجال البيانات أتعامل مع البيانات الخام لتحويلها إلى أرقام مفهومة ورسوم بيانية تخدم أصحاب المشاريع والمتاجر الإلكترونية، بحيث يظهر المنتج النهائي بشكل عملي وبسيط بعيداً عن التعقيد.",
+      aboutDesc3: "أهتم بكتابة كود منظم وقابل للتطوير مع مراعاة سرعة التحميل وتجربة المستخدم على الهواتف والشاشات المختلفة، وأحرص على اختبار الواجهات بدقة باللغتين العربية والإنجليزية.",
+      aboutDesc4: "أسعى دائماً لدمج التفكير البرمجي مع قراءة البيانات لتقديم حلول رقمية حقيقية تساعد الأعمال على النمو، سواء عبر متجر إلكتروني متكامل أو لوحة تقارير تفاعلية.",
+      aboutCvBtn: "تحميل السيرة الذاتية (CV)",
       interest1Title: "تطوير الواجهات الأمامية",
       interest1Desc: "بناء واجهات متوافقة مع مختلف الشاشات مع عناية بتفاصيل الخطوط والألوان وتجربة الاستخدام.",
       interest2Title: "تحليل البيانات والتقارير",
@@ -76,26 +79,38 @@ document.addEventListener('DOMContentLoaded', () => {
       cap3Desc: "بنية كاملة تدعم RTL و LTR وخطوط مريحة للقراءة.",
       projectsTitle: "الأعمال والمشاريع",
       projectsSubtitle: "مجموعة من المواقع والتطبيقات المنشورة التي قمت بتطويرها.",
+      project0Tag1: "بوابة طلاب",
+      project0Tag2: "نظام إدارة",
+      project0Tag3: "ثنائي اللغة",
+      project0Name: "Chi Students | التسجيل الأكاديمي",
+      project0Desc: "بوابة تسجيل أكاديمي متكاملة لإدارة الطلاب والمقررات والتسجيلات بصلاحيات منفصلة للإدارة والطلاب، مع دعم الوضع الليلي واللغتين العربية والإنجليزية.",
+      project0Problem: "المشكلة: صعوبة متابعة تسجيل المواد وبيانات الطلاب بشكل منظم وسريع. الحل: بوابة تفاعلية بقاعدة بيانات لحظية تسهل الإدارة والبحث والتسجيل.",
       project1Tag1: "تطوير ويب",
       project1Tag2: "مطعم",
       project1Tag3: "واجهة عربية",
       project1Name: "الطيب للفول والفلافل",
       project1Desc: "موقع لمطعم الطيب للفول والفلافل يعرض قائمة الأصناف والعروض وتفاصيل التواصل بتصميم عربي بسيط وسريع التصفح على الجوال.",
+      project1Problem: "المشكلة: صعوبة تصفح منيو المطعم والأسعار على الموبايل عبر الصور التقليدية. الحل: قائمة رقمية تفاعلية وسريعة تدعم الطلب والتواصل المباشر.",
       project2Tag1: "متجر إلكتروني",
       project2Tag2: "صحة",
       project2Tag3: "Frontend",
       project2Name: "Pharmacy Health",
       project2Desc: "واجهة متجر إلكتروني لبيع المنتجات الصيدلانية والصحية، تضم تصنيفاً واضحاً للأقسام وسلة مشتريات ومسار دفع منظماً.",
+      project2Problem: "المشكلة: تشتت المستخدمين عند البحث عن المستلزمات الطبية أونلاين. الحل: واجهة مصنّفة بوضوح مع بحث فوري وسلة مشتريات سهلة التعديل.",
       project3Tag1: "تحليل بيانات",
       project3Tag2: "لوحة تحكم",
       project3Tag3: "BI",
       project3Name: "لوحة تحليل مبيعات التجارة الإلكترونية",
       project3Desc: "لوحة تقارير تفاعلية لمتابعة المبيعات والإيرادات وهوامش الربح ومؤشرات الأداء وسلوك العملاء، مع رسوم بيانية ودعم استيراد وتصدير CSV.",
+      project3Problem: "المشكلة: صعوبة قراءة جداول المبيعات الخام واستخراج صافي الربح بسرعة. الحل: لوحة BI تحوّل ملفات CSV تلقائياً إلى مؤشرات أداء ورسوم بيانية.",
       project4Tag1: "تطبيق ويب",
       project4Tag2: "تصميم بطاقات",
       project4Tag3: "أداة تفاعلية",
       project4Name: "مولّد الدعوات العربية",
       project4Desc: "أداة ويب لتصميم بطاقات الدعوات للمناسبات العربية مثل الزفاف والتخرج والأعياد، مع قوالب ومقاسات جاهزة ودعم التاريخ الهجري وتحميل فوري للبطاقة.",
+      project4Problem: "المشكلة: الحاجة لبرامج تصميم معقدة لإنشاء بطاقة دعوة عربية متناسقة. الحل: محرر فوري في المتصفح يدعم الخطوط العربية والتاريخ الهجري والتصدير المباشر.",
+      projectLiveDemoBtn: "Live Demo",
+      projectGithubBtn: "GitHub",
       projectVisitBtn: "معاينة الموقع",
       projectLive: "منشور",
       contactTitle: "التواصل والحسابات",
@@ -125,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     en: {
       pageTitle: "Abdullah Khabar | Frontend Developer & Data Analyst",
-      pageDesc: "Personal portfolio of Abdullah Khabar — Frontend web development and data analysis.",
+      pageDesc: "Portfolio of Abdullah Khabar — Frontend Developer & Data Analyst building fast, bilingual (RTL/LTR) web applications and interactive BI dashboards.",
       logoName: "Abdullah Khabar",
       navHome: "Home",
       navAbout: "About",
@@ -147,6 +162,9 @@ document.addEventListener('DOMContentLoaded', () => {
       aboutSubtitle: "Bridging clean interface execution with structured data analysis.",
       aboutDesc1: "I am Abdullah Khabar, focused on frontend web development and data analysis. On the web side, I care about building clear, fast, and responsive interfaces with solid Arabic and English typography.",
       aboutDesc2: "On the data side, I work on cleaning datasets and shaping metrics into practical charts and dashboards for e-commerce and business workflows—keeping the final output straightforward and easy to read.",
+      aboutDesc3: "I focus on writing clean, maintainable code with attention to performance and mobile responsiveness, thoroughly testing every interface in both Arabic (RTL) and English (LTR).",
+      aboutDesc4: "I aim to combine software engineering with data literacy to deliver practical digital products that help businesses grow—whether through an online storefront or an interactive reporting dashboard.",
+      aboutCvBtn: "Download CV",
       interest1Title: "Frontend Engineering",
       interest1Desc: "Building layouts that adapt cleanly across devices with attention to typography, contrast, and usability.",
       interest2Title: "Data Analysis & Reporting",
@@ -167,26 +185,38 @@ document.addEventListener('DOMContentLoaded', () => {
       cap3Desc: "Full directional support with crisp Arabic and Latin type.",
       projectsTitle: "Selected Work",
       projectsSubtitle: "Live websites and web tools I have built and deployed.",
+      project0Tag1: "Student Portal",
+      project0Tag2: "Management",
+      project0Tag3: "Bilingual",
+      project0Name: "Chi Students | Academic Portal",
+      project0Desc: "A full academic registration portal for managing students, courses, and enrollments with separate Admin & Student roles, dark mode, and Arabic/English support.",
+      project0Problem: "Problem: Tracking student course registrations and records manually was slow and error-prone. Solution: A real-time portal streamlining enrollment, search, and management.",
       project1Tag1: "Web",
       project1Tag2: "Restaurant",
       project1Tag3: "Arabic UI",
       project1Name: "Al-Tayeb Foul & Falafel",
       project1Desc: "A restaurant website for Al-Tayeb presenting the daily menu, offers, and contact details in a fast, mobile-friendly Arabic layout.",
+      project1Problem: "Problem: Customers struggled to browse menu items and prices on mobile via static images. Solution: A fast, structured digital menu with direct ordering links.",
       project2Tag1: "E-Commerce",
       project2Tag2: "Healthcare",
       project2Tag3: "Frontend",
       project2Name: "Pharmacy Health",
       project2Desc: "An online pharmacy storefront organized around clear category navigation, product search, cart state, and checkout flow.",
+      project2Problem: "Problem: Shoppers faced friction finding medical products online. Solution: Categorized browsing with instant search and a persistent, easy-to-edit cart.",
       project3Tag1: "Data Analysis",
       project3Tag2: "Dashboard",
       project3Tag3: "BI",
       project3Name: "E-Commerce Analytics Dashboard",
       project3Desc: "An interactive reporting dashboard tracking sales, revenue, profit margins, KPIs, and customer behavior with dynamic charts and CSV import/export.",
+      project3Problem: "Problem: Raw sales spreadsheets made it slow to track net margins and KPIs. Solution: An interactive BI dashboard turning CSV uploads into instant visual insights.",
       project4Tag1: "Web App",
       project4Tag2: "Card Builder",
       project4Tag3: "Interactive",
       project4Name: "Arabic Invitation Generator",
       project4Desc: "A browser-based tool for creating Arabic event invitations with preset templates, custom sizes, Hijri date support, and direct image export.",
+      project4Problem: "Problem: Creating polished Arabic event cards usually required heavy design tools. Solution: A browser editor with Arabic typography, Hijri dates, and instant export.",
+      projectLiveDemoBtn: "Live Demo",
+      projectGithubBtn: "GitHub",
       projectVisitBtn: "Visit Live Site",
       projectLive: "Live",
       contactTitle: "Contact & Socials",
@@ -385,6 +415,16 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && mobileDrawer && mobileDrawer.classList.contains('open')) {
       closeMobileMenu();
+    }
+    if (e.altKey && !e.ctrlKey && !e.metaKey) {
+      const key = e.key.toLowerCase();
+      if (key === 'l') {
+        e.preventDefault();
+        toggleLanguage();
+      } else if (key === 't') {
+        e.preventDefault();
+        toggleTheme();
+      }
     }
   });
 
