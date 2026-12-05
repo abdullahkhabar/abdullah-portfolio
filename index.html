@@ -1,25 +1,25 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="light">
+<html lang="en" dir="ltr" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
   <!-- SEO Meta Tags -->
-  <title id="pageTitle">عبدالله خبر | مطوّر واجهات أمامية ومحلل بيانات</title>
-  <meta name="description" id="pageDescription" content="الموقع الشخصي لعبدالله خبر — تطوير واجهات الويب وتحليل البيانات.">
+  <title id="pageTitle">Abdullah Khabar | Frontend Developer & Data Analyst</title>
+  <meta name="description" id="pageDescription" content="Personal portfolio of Abdullah Khabar — Frontend web development and data analysis.">
   <meta name="author" content="Abdullah Khabar">
   <meta name="keywords" content="Abdullah Khabar, عبدالله خبر, Frontend Developer, Data Analyst, مطور واجهات, تحليل بيانات">
 
   <!-- Open Graph / Social Sharing -->
-  <meta property="og:title" content="عبدالله خبر | Abdullah Khabar">
-  <meta property="og:description" content="تطوير واجهات الويب وتحليل البيانات — نماذج الأعمال وطرق التواصل.">
+  <meta property="og:title" content="Abdullah Khabar | عبدالله خبر">
+  <meta property="og:description" content="Frontend web development and data analysis — Selected work and contact.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="images/abdullah.jpg">
 
   <!-- Theme Color -->
-  <meta name="theme-color" content="#F7F7F5">
-  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0E1013">
+  <meta name="color-scheme" content="dark light">
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23111316'/><text x='50' y='62' font-family='Arial, sans-serif' font-size='38' font-weight='bold' fill='%23FFFFFF' text-anchor='middle'>AK</text></svg>">
@@ -33,13 +33,22 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Subtle Ambient Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--1"></div>
+    <div class="ambient-orb ambient-orb--2"></div>
+    <div class="ambient-grid"></div>
+  </div>
 
   <!-- Header / Navigation Bar -->
   <header class="site-header" id="navbar">
     <div class="container header-container">
 
       <!-- Brand Logo -->
-      <a href="#home" class="brand-logo" aria-label="عبدالله خبر - الرئيسية">
+      <a href="#home" class="brand-logo" aria-label="Abdullah Khabar - Home" data-i18n-aria="brandAriaLabel">
         <span class="logo-mark" aria-hidden="true">AK</span>
         <span class="logo-text">
           <span class="logo-name" data-i18n="logoName">عبدالله خبر</span>
@@ -48,7 +57,7 @@
       </a>
 
       <!-- Desktop Navigation Menu -->
-      <nav class="nav-menu" id="navMenu" aria-label="القائمة الرئيسية">
+      <nav class="nav-menu" id="navMenu" aria-label="Main Navigation" data-i18n-aria="navMenuAria">
         <ul class="nav-list">
           <li class="nav-item">
             <a href="#about" class="nav-link" data-section="about" data-i18n="navAbout">عني</a>
@@ -68,29 +77,29 @@
       <!-- Action Area: Controls & Contact Button -->
       <div class="header-right-group">
         <div class="header-controls">
-          <button class="control-btn lang-btn" id="langToggle" aria-label="Switch to English" title="English / العربية">
-            <span class="lang-text" id="langText">EN</span>
+          <button class="control-btn lang-btn" id="langToggle" aria-label="التبديل إلى العربية" title="English / العربية">
+            <span class="lang-text" id="langText">عربي</span>
           </button>
 
-          <button class="control-btn theme-btn" id="themeToggle" aria-label="تبديل المظهر" title="تبديل المظهر">
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="theme-icon-sun" aria-hidden="true" style="display: none;">
+          <button class="control-btn theme-btn" id="themeToggle" aria-label="Switch to Light Mode" title="Toggle theme">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="theme-icon-sun" aria-hidden="true">
               <circle cx="12" cy="12" r="4"/>
               <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
             </svg>
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="theme-icon-moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="theme-icon-moon" aria-hidden="true" style="display: none;">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
             </svg>
           </button>
         </div>
 
         <div class="header-action">
-          <a href="#contact" class="btn btn-primary btn-sm">
+          <a href="#contact" class="btn btn-primary btn-sm btn-shimmer">
             <span data-i18n="headerContactBtn">تواصل معي</span>
           </a>
         </div>
 
         <!-- Mobile Hamburger Button -->
-        <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="فتح القائمة">
+        <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open menu" data-i18n-aria="menuOpenAria">
           <span class="bar bar-1"></span>
           <span class="bar bar-2"></span>
           <span class="bar bar-3"></span>
@@ -107,18 +116,18 @@
         <div class="logo-name" data-i18n="logoName">عبدالله خبر</div>
 
         <div class="mobile-header-controls">
-          <button class="control-btn lang-btn" id="mobileLangToggle" aria-label="Switch language">
-            <span class="lang-text" id="mobileLangText">EN</span>
+          <button class="control-btn lang-btn" id="mobileLangToggle" aria-label="التبديل إلى العربية">
+            <span class="lang-text" id="mobileLangText">عربي</span>
           </button>
-          <button class="control-btn theme-btn" id="mobileThemeToggle" aria-label="Toggle theme">
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" class="theme-icon-sun" aria-hidden="true" style="display: none;">
+          <button class="control-btn theme-btn" id="mobileThemeToggle" aria-label="Switch to Light Mode">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" class="theme-icon-sun" aria-hidden="true">
               <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
             </svg>
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" class="theme-icon-moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" class="theme-icon-moon" aria-hidden="true" style="display: none;">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
             </svg>
           </button>
-          <button class="mobile-close-btn" id="mobileCloseBtn" aria-label="إغلاق القائمة">
+          <button class="mobile-close-btn" id="mobileCloseBtn" aria-label="Close menu" data-i18n-aria="menuCloseAria">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
@@ -146,30 +155,33 @@
     <!-- 1. HERO SECTION -->
     <section id="home" class="section hero-section">
       <div class="container">
-        <div class="hero-grid reveal">
+        <div class="hero-grid">
 
           <!-- Hero Text Column -->
           <div class="hero-content">
-            <p class="hero-kicker" data-i18n="heroKicker">تطوير واجهات الويب &nbsp;·&nbsp; تحليل البيانات</p>
+            <p class="hero-kicker hero-enter" style="--enter-delay: 0.05s">
+              <span class="kicker-dot" aria-hidden="true"></span>
+              <span data-i18n="heroKicker">تطوير واجهات الويب &nbsp;·&nbsp; تحليل البيانات</span>
+            </p>
 
-            <h1 class="hero-title" data-i18n="heroNameAr">عبدالله خبر</h1>
+            <h1 class="hero-title hero-enter" style="--enter-delay: 0.14s" data-i18n="heroNameAr">عبدالله خبر</h1>
 
-            <p class="hero-intro" data-i18n="heroIntro">
+            <p class="hero-intro hero-enter" style="--enter-delay: 0.23s" data-i18n="heroIntro">
               مطوّر واجهات أمامية ومحلل بيانات. أبني مواقع وتطبيقات ويب سريعة ومتجاوبة، وأحوّل البيانات إلى تقارير ولوحات متابعة واضحة تساعد على اتخاذ القرار.
             </p>
 
-            <div class="hero-actions">
-              <a href="#projects" class="btn btn-primary btn-lg">
+            <div class="hero-actions hero-enter" style="--enter-delay: 0.32s">
+              <a href="#projects" class="btn btn-primary btn-lg btn-shimmer magnetic-btn">
                 <span data-i18n="heroProjectsBtn">استعراض الأعمال</span>
                 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-arrow-icon"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
 
-              <a href="#contact" class="btn btn-secondary btn-lg">
+              <a href="#contact" class="btn btn-secondary btn-lg magnetic-btn">
                 <span data-i18n="heroContactBtn">تواصل معي</span>
               </a>
             </div>
 
-            <div class="hero-meta-row">
+            <div class="hero-meta-row hero-enter" style="--enter-delay: 0.42s">
               <div class="hero-meta-item">
                 <span class="hero-meta-label" data-i18n="heroMetaFocusLabel">التخصص</span>
                 <span class="hero-meta-val" data-i18n="heroMetaFocusVal">Frontend &amp; Data Analysis</span>
@@ -186,8 +198,9 @@
           </div>
 
           <!-- Hero Portrait Column -->
-          <div class="hero-visual">
-            <figure class="portrait-frame">
+          <div class="hero-visual hero-enter-visual" style="--enter-delay: 0.18s">
+            <figure class="portrait-frame tilt-card spotlight-card" id="heroPortraitCard">
+              <div class="portrait-glow" aria-hidden="true"></div>
               <div class="portrait-image-box">
                 <img
                   src="images/abdullah.jpg"
@@ -216,9 +229,9 @@
     <!-- 2. ABOUT SECTION -->
     <section id="about" class="section about-section">
       <div class="container">
-        <div class="editorial-split reveal">
+        <div class="editorial-split">
 
-          <div class="split-sidebar">
+          <div class="split-sidebar reveal" data-reveal="up">
             <span class="section-index" aria-hidden="true">01</span>
             <h2 class="section-title" data-i18n="aboutTitle">نبذة عني</h2>
             <p class="section-lead" data-i18n="aboutSubtitle">
@@ -227,7 +240,7 @@
           </div>
 
           <div class="split-body">
-            <div class="about-prose">
+            <div class="about-prose reveal" data-reveal="up" style="--reveal-delay: 0.08s">
               <p data-i18n="aboutDesc1">
                 أنا عبدالله خبر، أهتم بتطوير واجهات الويب وتحليل البيانات. في عملي على الويب أركز على بناء صفحات نظيفة، سريعة الاستجابة، ومريحة في الاستخدام سواء باللغة العربية أو الإنجليزية.
               </p>
@@ -237,7 +250,7 @@
             </div>
 
             <div class="pillars-list">
-              <div class="pillar-item">
+              <div class="pillar-item reveal" data-reveal="up" style="--reveal-delay: 0.1s">
                 <div class="pillar-num" aria-hidden="true">01</div>
                 <div class="pillar-info">
                   <h3 data-i18n="interest1Title">تطوير الواجهات الأمامية</h3>
@@ -245,7 +258,7 @@
                 </div>
               </div>
 
-              <div class="pillar-item">
+              <div class="pillar-item reveal" data-reveal="up" style="--reveal-delay: 0.18s">
                 <div class="pillar-num" aria-hidden="true">02</div>
                 <div class="pillar-info">
                   <h3 data-i18n="interest2Title">تحليل البيانات والتقارير</h3>
@@ -253,7 +266,7 @@
                 </div>
               </div>
 
-              <div class="pillar-item">
+              <div class="pillar-item reveal" data-reveal="up" style="--reveal-delay: 0.26s">
                 <div class="pillar-num" aria-hidden="true">03</div>
                 <div class="pillar-info">
                   <h3 data-i18n="interest3Title">العمل على مشاريع واقعية</h3>
@@ -271,7 +284,7 @@
     <section id="skills" class="section skills-section">
       <div class="container">
 
-        <div class="section-header-row reveal">
+        <div class="section-header-row reveal" data-reveal="up">
           <div>
             <span class="section-index" aria-hidden="true">02</span>
             <h2 class="section-title" data-i18n="skillsTitle">المهارات والأدوات</h2>
@@ -284,7 +297,7 @@
         <div class="skills-grid">
 
           <!-- Frontend Column -->
-          <div class="skill-panel reveal">
+          <div class="skill-panel spotlight-card reveal" data-reveal="up" style="--reveal-delay: 0.06s">
             <div class="skill-panel-head">
               <div class="skill-panel-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
@@ -309,7 +322,7 @@
           </div>
 
           <!-- Data Analysis Column -->
-          <div class="skill-panel reveal">
+          <div class="skill-panel spotlight-card reveal" data-reveal="up" style="--reveal-delay: 0.14s">
             <div class="skill-panel-head">
               <div class="skill-panel-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
@@ -336,7 +349,7 @@
         </div>
 
         <!-- Capabilities Strip -->
-        <div class="capabilities-row reveal">
+        <div class="capabilities-row reveal" data-reveal="up" style="--reveal-delay: 0.18s">
           <div class="capability-cell">
             <h4 data-i18n="cap1Title">مواقع ومتاجر متجاوبة</h4>
             <p data-i18n="cap1Desc">واجهات متوازنة تعمل بسلاسة على الكمبيوتر والهاتف.</p>
@@ -358,7 +371,7 @@
     <section id="projects" class="section projects-section">
       <div class="container">
 
-        <div class="section-header-row reveal">
+        <div class="section-header-row reveal" data-reveal="up">
           <div>
             <span class="section-index" aria-hidden="true">03</span>
             <h2 class="section-title" data-i18n="projectsTitle">الأعمال والمشاريع</h2>
@@ -371,15 +384,18 @@
         <div class="projects-grid">
 
           <!-- Project 1: Al-Tayeb -->
-          <article class="project-card reveal">
+          <article class="project-card spotlight-card tilt-card reveal" data-reveal="up" style="--reveal-delay: 0.05s">
             <div class="project-visual project-visual--warm" aria-hidden="true">
               <div class="project-mockup">
                 <div class="mockup-bar"><span></span><span></span><span></span></div>
                 <div class="mockup-body mockup-menu">
-                  <div class="mockup-title-line"></div>
+                  <div class="mockup-title-row">
+                    <div class="mockup-title-line"></div>
+                    <div class="mockup-badge-dot"></div>
+                  </div>
                   <div class="mockup-grid-2">
-                    <div class="mockup-box"></div>
-                    <div class="mockup-box"></div>
+                    <div class="mockup-box mockup-box--shimmer"></div>
+                    <div class="mockup-box mockup-box--shimmer-delay"></div>
                   </div>
                 </div>
               </div>
@@ -406,15 +422,18 @@
                   class="project-link"
                 >
                   <span data-i18n="projectVisitBtn">معاينة الموقع</span>
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><polyline points="7 7 17 7 17 17"/></svg>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="link-arrow"><path d="M7 17L17 7"/><polyline points="7 7 17 7 17 17"/></svg>
                 </a>
-                <span class="project-status" data-i18n="projectLive">منشور</span>
+                <span class="project-status">
+                  <span class="project-live-dot" aria-hidden="true"></span>
+                  <span data-i18n="projectLive">منشور</span>
+                </span>
               </div>
             </div>
           </article>
 
           <!-- Project 2: Pharmacy Health -->
-          <article class="project-card reveal">
+          <article class="project-card spotlight-card tilt-card reveal" data-reveal="up" style="--reveal-delay: 0.12s">
             <div class="project-visual project-visual--teal" aria-hidden="true">
               <div class="project-mockup">
                 <div class="mockup-bar"><span></span><span></span><span></span></div>
@@ -423,9 +442,9 @@
                     <span></span><span></span><span></span>
                   </div>
                   <div class="mockup-grid-3">
-                    <div class="mockup-box"></div>
-                    <div class="mockup-box"></div>
-                    <div class="mockup-box"></div>
+                    <div class="mockup-box mockup-card-float"></div>
+                    <div class="mockup-box mockup-card-float" style="--float-delay: 0.4s"></div>
+                    <div class="mockup-box mockup-card-float" style="--float-delay: 0.8s"></div>
                   </div>
                 </div>
               </div>
@@ -452,26 +471,29 @@
                   class="project-link"
                 >
                   <span data-i18n="projectVisitBtn">معاينة الموقع</span>
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><polyline points="7 7 17 7 17 17"/></svg>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="link-arrow"><path d="M7 17L17 7"/><polyline points="7 7 17 7 17 17"/></svg>
                 </a>
-                <span class="project-status" data-i18n="projectLive">منشور</span>
+                <span class="project-status">
+                  <span class="project-live-dot" aria-hidden="true"></span>
+                  <span data-i18n="projectLive">منشور</span>
+                </span>
               </div>
             </div>
           </article>
 
           <!-- Project 3: E-Commerce Analytics Dashboard -->
-          <article class="project-card reveal">
+          <article class="project-card spotlight-card tilt-card reveal" data-reveal="up" style="--reveal-delay: 0.19s">
             <div class="project-visual project-visual--indigo" aria-hidden="true">
               <div class="project-mockup">
                 <div class="mockup-bar"><span></span><span></span><span></span></div>
                 <div class="mockup-body mockup-chart">
                   <div class="mockup-bars">
-                    <i style="height: 45%"></i>
-                    <i style="height: 75%"></i>
-                    <i style="height: 55%"></i>
-                    <i style="height: 92%"></i>
-                    <i style="height: 68%"></i>
-                    <i style="height: 84%"></i>
+                    <i style="--bar-h: 45%; --bar-delay: 0s"></i>
+                    <i style="--bar-h: 75%; --bar-delay: 0.15s"></i>
+                    <i style="--bar-h: 55%; --bar-delay: 0.3s"></i>
+                    <i style="--bar-h: 92%; --bar-delay: 0.45s"></i>
+                    <i style="--bar-h: 68%; --bar-delay: 0.6s"></i>
+                    <i style="--bar-h: 84%; --bar-delay: 0.75s"></i>
                   </div>
                 </div>
               </div>
@@ -498,15 +520,18 @@
                   class="project-link"
                 >
                   <span data-i18n="projectVisitBtn">معاينة الموقع</span>
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><polyline points="7 7 17 7 17 17"/></svg>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="link-arrow"><path d="M7 17L17 7"/><polyline points="7 7 17 7 17 17"/></svg>
                 </a>
-                <span class="project-status" data-i18n="projectLive">منشور</span>
+                <span class="project-status">
+                  <span class="project-live-dot" aria-hidden="true"></span>
+                  <span data-i18n="projectLive">منشور</span>
+                </span>
               </div>
             </div>
           </article>
 
           <!-- Project 4: Arabic Invitation Generator -->
-          <article class="project-card reveal">
+          <article class="project-card spotlight-card tilt-card reveal" data-reveal="up" style="--reveal-delay: 0.26s">
             <div class="project-visual project-visual--stone" aria-hidden="true">
               <div class="project-mockup">
                 <div class="mockup-bar"><span></span><span></span><span></span></div>
@@ -541,63 +566,15 @@
                   class="project-link"
                 >
                   <span data-i18n="projectVisitBtn">معاينة الموقع</span>
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><polyline points="7 7 17 7 17 17"/></svg>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="link-arrow"><path d="M7 17L17 7"/><polyline points="7 7 17 7 17 17"/></svg>
                 </a>
-                <span class="project-status" data-i18n="projectLive">منشور</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project Card: Arabic Invitation Generator -->
-          <article class="project-card card reveal">
-            <div class="project-preview">
-              <div class="project-preview-overlay">
-                <a
-                  href="https://beige-field-peach.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="project-preview-btn"
-                  aria-label="زيارة موقع مولّد الدعوات العربية"
-                >
-                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                  <span data-i18n="projectVisitBtn">زيارة الموقع</span>
-                </a>
-              </div>
-              <div class="project-icon-wrapper">
-                <span class="project-icon-emoji">💌</span>
-              </div>
-            </div>
-
-            <div class="project-card-body">
-              <div class="project-tags">
-                <span class="project-tag" data-i18n="project4Tag1">ويب</span>
-                <span class="project-tag" data-i18n="project4Tag2">تصميم</span>
-                <span class="project-tag" data-i18n="project4Tag3">أداة تفاعلية</span>
-              </div>
-
-              <h3 class="project-name" data-i18n="project4Name">مولّد الدعوات العربية</h3>
-              <p class="project-desc" data-i18n="project4Desc">
-                أداة ويب تفاعلية ذكية لتصميم وتوليد بطاقات ودعوات المناسبات العربية (زفاف، خطوبة، تخرج، أعياد) بمقاسات وثيمات مخصصة ودعم التاريخ الهجري مع تنزيل فوري للبطاقة بجودة عالية.
-              </p>
-
-              <div class="project-card-footer">
-                <a
-                  href="https://beige-field-peach.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-primary project-visit-btn"
-                >
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                  <span data-i18n="projectVisitBtn">زيارة الموقع</span>
-                </a>
-                <span class="project-status-live">
-                  <span class="project-status-dot"></span>
-                  <span data-i18n="projectLive">مباشر</span>
+                <span class="project-status">
+                  <span class="project-live-dot" aria-hidden="true"></span>
+                  <span data-i18n="projectLive">منشور</span>
                 </span>
               </div>
             </div>
           </article>
-
 
         </div>
 
@@ -608,7 +585,7 @@
     <section id="contact" class="section contact-section">
       <div class="container">
 
-        <div class="section-header-row reveal">
+        <div class="section-header-row reveal" data-reveal="up">
           <div>
             <span class="section-index" aria-hidden="true">04</span>
             <h2 class="section-title" data-i18n="contactTitle">التواصل والحسابات</h2>
@@ -621,16 +598,16 @@
         <div class="contact-layout">
 
           <!-- Direct Contact Panel -->
-          <div class="contact-panel reveal">
+          <div class="contact-panel spotlight-card reveal" data-reveal="up" style="--reveal-delay: 0.06s">
             <div class="contact-block">
               <span class="contact-label" data-i18n="contactPhoneLabel">الهاتف المباشر</span>
               <a href="tel:+201122157259" class="contact-main-value" dir="ltr">+20 11 22157259</a>
               <div class="contact-actions-row">
-                <a href="tel:+201122157259" class="btn btn-primary btn-sm">
+                <a href="tel:+201122157259" class="btn btn-primary btn-sm btn-shimmer">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                   <span data-i18n="callNowBtn">اتصال</span>
                 </a>
-                <button class="btn btn-secondary btn-sm" id="copyPhoneBtn" data-phone="+201122157259" aria-label="نسخ رقم الهاتف">
+                <button class="btn btn-secondary btn-sm" id="copyPhoneBtn" data-phone="+201122157259" aria-label="Copy phone number" data-i18n-aria="copyPhoneAria">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                   <span class="copy-text" data-i18n="copyPhoneBtn">نسخ الرقم</span>
                 </button>
@@ -647,7 +624,7 @@
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                   <span data-i18n="emailBtn">إرسال بريد</span>
                 </a>
-                <button class="btn btn-secondary btn-sm" id="copyEmailBtn" data-email="khbrbdallh72@gmail.com" aria-label="نسخ البريد الإلكتروني">
+                <button class="btn btn-secondary btn-sm" id="copyEmailBtn" data-email="khbrbdallh72@gmail.com" aria-label="Copy email address" data-i18n-aria="copyEmailAria">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                   <span class="copy-email-text" data-i18n="copyEmailBtn">نسخ البريد</span>
                 </button>
@@ -656,7 +633,7 @@
           </div>
 
           <!-- Consolidated Social Links Panel -->
-          <div class="social-panel reveal">
+          <div class="social-panel spotlight-card reveal" data-reveal="up" style="--reveal-delay: 0.14s">
             <div class="social-panel-header">
               <span class="contact-label" data-i18n="channelsTitle">وسائل التواصل والحسابات</span>
               <span class="social-handle" dir="ltr">@Abdullah_Khabar</span>
@@ -670,7 +647,10 @@
                   </span>
                   <span class="social-row-name">LinkedIn</span>
                 </span>
-                <span class="social-row-meta" dir="ltr">abdullah-elsayed</span>
+                <span class="social-row-right">
+                  <span class="social-row-meta" dir="ltr">abdullah-elsayed</span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="social-row-arrow" aria-hidden="true"><path d="M7 17L17 7"/><polyline points="7 7 17 7 17 17"/></svg>
+                </span>
               </a>
 
               <a href="https://x.com/Abdullah_Khabar" target="_blank" rel="noopener noreferrer" class="social-row-link">
@@ -680,7 +660,10 @@
                   </span>
                   <span class="social-row-name">X (Twitter)</span>
                 </span>
-                <span class="social-row-meta" dir="ltr">@Abdullah_Khabar</span>
+                <span class="social-row-right">
+                  <span class="social-row-meta" dir="ltr">@Abdullah_Khabar</span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="social-row-arrow" aria-hidden="true"><path d="M7 17L17 7"/><polyline points="7 7 17 7 17 17"/></svg>
+                </span>
               </a>
 
               <a href="https://www.instagram.com/abdullakhabar/" target="_blank" rel="noopener noreferrer" class="social-row-link">
@@ -690,7 +673,10 @@
                   </span>
                   <span class="social-row-name">Instagram</span>
                 </span>
-                <span class="social-row-meta" dir="ltr">@abdullakhabar</span>
+                <span class="social-row-right">
+                  <span class="social-row-meta" dir="ltr">@abdullakhabar</span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="social-row-arrow" aria-hidden="true"><path d="M7 17L17 7"/><polyline points="7 7 17 7 17 17"/></svg>
+                </span>
               </a>
 
               <a href="https://www.facebook.com/abdulla.khabar.2025?locale=ar_AR" target="_blank" rel="noopener noreferrer" class="social-row-link">
@@ -700,7 +686,10 @@
                   </span>
                   <span class="social-row-name">Facebook</span>
                 </span>
-                <span class="social-row-meta" dir="ltr">abdulla.khabar.2025</span>
+                <span class="social-row-right">
+                  <span class="social-row-meta" dir="ltr">abdulla.khabar.2025</span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="social-row-arrow" aria-hidden="true"><path d="M7 17L17 7"/><polyline points="7 7 17 7 17 17"/></svg>
+                </span>
               </a>
             </div>
           </div>
@@ -714,6 +703,9 @@
 
   <!-- Toast Notification -->
   <div class="toast" id="toastNotification" role="alert" aria-live="assertive" aria-hidden="true">
+    <span class="toast-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </span>
     <span class="toast-message" id="toastMessage">تم النسخ بنجاح</span>
   </div>
 
@@ -749,8 +741,12 @@
   </footer>
 
   <!-- Back to Top Button -->
-  <button class="back-to-top" id="backToTopBtn" aria-label="الرجوع إلى أعلى الصفحة" title="الرجوع إلى أعلى الصفحة">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+  <button class="back-to-top" id="backToTopBtn" aria-label="Back to top" data-i18n-aria="backToTopAria" data-i18n-title="backToTopAria" title="Back to top">
+    <svg class="back-to-top-ring" viewBox="0 0 44 44" aria-hidden="true">
+      <circle class="ring-track" cx="22" cy="22" r="19"/>
+      <circle class="ring-progress" id="backToTopRing" cx="22" cy="22" r="19"/>
+    </svg>
+    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="back-to-top-arrow"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
   </button>
 
   <script src="script.js"></script>

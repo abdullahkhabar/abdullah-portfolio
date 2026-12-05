@@ -114,7 +114,14 @@ document.addEventListener('DOMContentLoaded', () => {
       footerNote: "© 2026 عبدالله خبر · جميع الحقوق محفوظة",
       langSwitchLabel: "Switch to English",
       themeSwitchToLight: "التبديل إلى الوضع الفاتح",
-      themeSwitchToDark: "التبديل إلى الوضع الداكن"
+      themeSwitchToDark: "التبديل إلى الوضع الداكن",
+      brandAriaLabel: "عبدالله خبر - الرئيسية",
+      navMenuAria: "القائمة الرئيسية",
+      menuOpenAria: "فتح القائمة",
+      menuCloseAria: "إغلاق القائمة",
+      copyPhoneAria: "نسخ رقم الهاتف",
+      copyEmailAria: "نسخ البريد الإلكتروني",
+      backToTopAria: "الرجوع إلى أعلى الصفحة"
     },
     en: {
       pageTitle: "Abdullah Khabar | Frontend Developer & Data Analyst",
@@ -198,12 +205,22 @@ document.addEventListener('DOMContentLoaded', () => {
       footerNote: "© 2026 Abdullah Khabar · All Rights Reserved",
       langSwitchLabel: "التبديل إلى العربية",
       themeSwitchToLight: "Switch to Light Mode",
-      themeSwitchToDark: "Switch to Dark Mode"
+      themeSwitchToDark: "Switch to Dark Mode",
+      brandAriaLabel: "Abdullah Khabar - Home",
+      navMenuAria: "Main Navigation",
+      menuOpenAria: "Open menu",
+      menuCloseAria: "Close menu",
+      copyPhoneAria: "Copy phone number",
+      copyEmailAria: "Copy email address",
+      backToTopAria: "Back to top"
     }
   };
 
-  let currentLang = localStorage.getItem('abdullah_portfolio_lang') || 'ar';
-  let currentTheme = localStorage.getItem('abdullah_portfolio_theme') || 'light';
+  const LANG_STORAGE_KEY = 'abdullah_portfolio_lang_v2';
+  const THEME_STORAGE_KEY = 'abdullah_portfolio_theme_v2';
+
+  let currentLang = localStorage.getItem(LANG_STORAGE_KEY) || 'en';
+  let currentTheme = localStorage.getItem(THEME_STORAGE_KEY) || 'dark';
 
   function updateThemeAriaLabels() {
     const isDark = currentTheme === 'dark';
@@ -215,10 +232,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (mobileThemeToggle) mobileThemeToggle.setAttribute('aria-label', ariaText);
   }
 
-  function applyLanguage(lang) {
-    if (!translations[lang]) lang = 'ar';
+  function applyLanguage(lang, persist = false) {
+    if (!translations[lang]) lang = 'en';
     currentLang = lang;
-    localStorage.setItem('abdullah_portfolio_lang', lang);
+    if (persist) {
+      localStorage.setItem(LANG_STORAGE_KEY, lang);
+    }
 
     htmlEl.lang = lang;
     htmlEl.dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -238,6 +257,20 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+      const key = el.getAttribute('data-i18n-aria');
+      if (translations[lang][key] !== undefined) {
+        el.setAttribute('aria-label', translations[lang][key]);
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-title]').forEach(el => {
+      const key = el.getAttribute('data-i18n-title');
+      if (translations[lang][key] !== undefined) {
+        el.setAttribute('title', translations[lang][key]);
+      }
+    });
+
     const nextLangText = lang === 'ar' ? 'EN' : 'عربي';
     if (langText) langText.textContent = nextLangText;
     if (mobileLangText) mobileLangText.textContent = nextLangText;
@@ -250,16 +283,18 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function toggleLanguage() {
-    applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
+    applyLanguage(currentLang === 'ar' ? 'en' : 'ar', true);
   }
 
   if (langToggle) langToggle.addEventListener('click', toggleLanguage);
   if (mobileLangToggle) mobileLangToggle.addEventListener('click', toggleLanguage);
 
-  function applyTheme(theme) {
-    if (theme !== 'dark' && theme !== 'light') theme = 'light';
+  function applyTheme(theme, persist = false) {
+    if (theme !== 'dark' && theme !== 'light') theme = 'dark';
     currentTheme = theme;
-    localStorage.setItem('abdullah_portfolio_theme', theme);
+    if (persist) {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    }
     htmlEl.setAttribute('data-theme', theme);
 
     const metaThemeColor = document.querySelector('meta[name="theme-color"]');
@@ -279,7 +314,14 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function toggleTheme() {
-    applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+    [themeToggle, mobileThemeToggle].forEach(btn => {
+      if (!btn) return;
+      btn.classList.remove('is-switching');
+      void btn.offsetWidth;
+      btn.classList.add('is-switching');
+      setTimeout(() => btn.classList.remove('is-switching'), 440);
+    });
+    applyTheme(currentTheme === 'dark' ? 'light' : 'dark', true);
   }
 
   if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
@@ -346,49 +388,66 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  /* Sticky Header & Back to Top */
-  function handleScroll() {
+  /* Sticky Header, Scroll Progress, Back to Top & Scrollspy */
+  function updateScrollState() {
     const scrollY = window.scrollY || window.pageYOffset;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const progress = Math.min(1, Math.max(0, scrollY / maxScroll));
+
+    htmlEl.style.setProperty('--scroll-progress', progress.toFixed(4));
 
     if (navbar) {
       navbar.classList.toggle('scrolled', scrollY > 24);
     }
 
     if (backToTopBtn) {
-      backToTopBtn.classList.toggle('visible', scrollY > 360);
+      backToTopBtn.classList.toggle('visible', scrollY > 320);
     }
+
+    const headerHeight = navbar ? navbar.offsetHeight : 72;
+    const scrollPosition = scrollY + headerHeight + 80;
+    const atBottom = window.innerHeight + scrollY >= document.documentElement.scrollHeight - 24;
+
+    let activeId = 'home';
+    if (atBottom && sections.length) {
+      activeId = sections[sections.length - 1].getAttribute('id') || 'contact';
+    } else {
+      sections.forEach(section => {
+        const top = section.offsetTop;
+        const height = section.offsetHeight;
+        if (scrollPosition >= top && scrollPosition < top + height) {
+          activeId = section.getAttribute('id');
+        }
+      });
+    }
+
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${activeId}`);
+    });
+    mobileNavLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${activeId}`);
+    });
   }
 
-  window.addEventListener('scroll', handleScroll, { passive: true });
-  handleScroll();
+  let scrollTicking = false;
+  function onScroll() {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(() => {
+      updateScrollState();
+      scrollTicking = false;
+    });
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  updateScrollState();
 
   if (backToTopBtn) {
     backToTopBtn.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
-
-  /* Scrollspy */
-  function updateActiveNavLink() {
-    const scrollPosition = (window.scrollY || window.pageYOffset) + 140;
-
-    sections.forEach(section => {
-      const top = section.offsetTop;
-      const height = section.offsetHeight;
-      const id = section.getAttribute('id');
-
-      if (scrollPosition >= top && scrollPosition < top + height) {
-        navLinks.forEach(link => {
-          link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
-        });
-        mobileNavLinks.forEach(link => {
-          link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
-        });
-      }
-    });
-  }
-
-  window.addEventListener('scroll', updateActiveNavLink, { passive: true });
 
   /* Smooth Anchor Scrolling */
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -399,14 +458,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const targetElement = document.querySelector(targetId);
       if (targetElement) {
         e.preventDefault();
-        const headerOffset = 72;
+        const headerOffset = navbar ? navbar.offsetHeight : 72;
         const offsetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerOffset;
         window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
       }
     });
   });
 
-  /* Subtle Reveal */
+  /* Scroll Reveal Observer */
   const revealElements = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -416,11 +475,56 @@ document.addEventListener('DOMContentLoaded', () => {
           observer.unobserve(entry.target);
         }
       });
-    }, { rootMargin: '0px 0px -40px 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px -30px 0px', threshold: 0.06 });
 
     revealElements.forEach(el => revealObserver.observe(el));
   } else {
     revealElements.forEach(el => el.classList.add('is-revealed'));
+  }
+
+  /* Interactive Pointer Effects (Spotlight, 3D Tilt, Magnetic CTAs) */
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (!prefersReducedMotion && hasFinePointer) {
+    document.querySelectorAll('.spotlight-card').forEach(card => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${(e.clientX - rect.left).toFixed(1)}px`);
+        card.style.setProperty('--my', `${(e.clientY - rect.top).toFixed(1)}px`);
+      });
+    });
+
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      const isPortrait = card.id === 'heroPortraitCard';
+      const maxTilt = isPortrait ? 6 : 3.5;
+
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const relX = (e.clientX - rect.left) / rect.width - 0.5;
+        const relY = (e.clientY - rect.top) / rect.height - 0.5;
+        const rotateY = (relX * maxTilt * 2).toFixed(2);
+        const rotateX = (-relY * maxTilt * 2).toFixed(2);
+        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
+      });
+
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    document.querySelectorAll('.magnetic-btn').forEach(btn => {
+      btn.addEventListener('pointermove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 8;
+        const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 6;
+        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${(dy - 2).toFixed(1)}px, 0)`;
+      });
+
+      btn.addEventListener('pointerleave', () => {
+        btn.style.transform = '';
+      });
+    });
   }
 
   /* Clipboard Helpers */
