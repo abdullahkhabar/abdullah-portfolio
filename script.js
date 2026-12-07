@@ -435,6 +435,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const progress = Math.min(1, Math.max(0, scrollY / maxScroll));
 
     htmlEl.style.setProperty('--scroll-progress', progress.toFixed(4));
+    htmlEl.style.setProperty('--orb-shift-1', `${(progress * 90).toFixed(1)}px`);
+    htmlEl.style.setProperty('--orb-shift-2', `${(progress * -75).toFixed(1)}px`);
 
     if (navbar) {
       navbar.classList.toggle('scrolled', scrollY > 24);
